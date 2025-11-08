@@ -1,0 +1,229 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    /* Rich dark backgrounds with better contrast */
+    --background: 224 71% 4%;
+    --foreground: 213 31% 97%;
+
+    /* Enhanced card with subtle gradient capability */
+    --card: 224 65% 6%;
+    --card-foreground: 213 31% 97%;
+
+    /* Popover with more depth */
+    --popover: 224 71% 5%;
+    --popover-foreground: 213 31% 97%;
+
+    /* BARQ Yellow primary with better visibility */
+    --primary: 43 100% 55%;
+    --primary-foreground: 0 0% 0%;
+
+    /* Secondary with warmer tones */
+    --secondary: 224 55% 12%;
+    --secondary-foreground: 213 31% 97%;
+
+    /* Muted with better readability */
+    --muted: 223 47% 11%;
+    --muted-foreground: 215 20% 70%;
+
+    /* Accent with BARQ yellow tint */
+    --accent: 223 47% 11%;
+    --accent-foreground: 213 31% 97%;
+
+    /* Destructive states */
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    /* Borders with better contrast */
+    --border: 223 47% 15%;
+    --input: 223 47% 15%;
+    --ring: 43 100% 55%;
+
+    /* Custom BARQ Yellow variables */
+    --barq-yellow: 43 100% 55%;
+    --barq-yellow-dark: 40 95% 48%;
+    --barq-yellow-light: 45 100% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .transform-style-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+
+  .rotate-y-180 {
+    transform: rotateY(180deg);
+  }
+
+  /* Custom scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 dark:bg-gray-700 rounded-full;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400 dark:bg-gray-600;
+  }
+
+  /* Glass morphism effect */
+  .glass {
+    @apply backdrop-blur-md bg-white/80 dark:bg-gray-900/80;
+  }
+
+  /* Shimmer loading effect */
+  .shimmer {
+    @apply relative overflow-hidden;
+  }
+
+  .shimmer::before {
+    @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/20 to-transparent;
+    content: '';
+  }
+}
+
+@layer utilities {
+  /* Focus visible utilities */
+  .focus-ring {
+    @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background;
+  }
+
+  /* Text balance */
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Gradient text utilities */
+  .gradient-text {
+    @apply bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent;
+  }
+
+  .gradient-barq {
+    @apply bg-gradient-to-r from-[#FFB71B] via-[#FFC842] to-[#FFD76B] bg-clip-text text-transparent;
+  }
+
+  .gradient-barq-dark {
+    @apply bg-gradient-to-br from-[#FFB71B] via-[#E5A819] to-[#D49A15] bg-clip-text text-transparent;
+  }
+
+  /* Modern shadows with BARQ yellow accents */
+  .shadow-barq-sm {
+    box-shadow: 0 2px 8px rgba(255, 183, 27, 0.15), 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  .shadow-barq-md {
+    box-shadow: 0 4px 16px rgba(255, 183, 27, 0.2), 0 2px 6px rgba(0, 0, 0, 0.12);
+  }
+
+  .shadow-barq-lg {
+    box-shadow: 0 8px 32px rgba(255, 183, 27, 0.25), 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+
+  .shadow-barq-glow {
+    box-shadow: 0 0 20px rgba(255, 183, 27, 0.4), 0 0 40px rgba(255, 183, 27, 0.2);
+  }
+
+  /* Elevation system for depth */
+  .elevation-1 {
+    @apply shadow-sm dark:shadow-lg dark:shadow-black/20;
+  }
+
+  .elevation-2 {
+    @apply shadow-md dark:shadow-xl dark:shadow-black/30;
+  }
+
+  .elevation-3 {
+    @apply shadow-lg dark:shadow-2xl dark:shadow-black/40;
+  }
+
+  /* Glass effects with better depth */
+  .glass-card {
+    @apply backdrop-blur-xl bg-white/90 dark:bg-gray-900/90 border border-gray-200/50 dark:border-white/10;
+  }
+
+  .glass-card-strong {
+    @apply backdrop-blur-2xl bg-white/95 dark:bg-gray-900/95 border-2 border-gray-200/60 dark:border-white/15;
+  }
+
+  /* Gradient backgrounds */
+  .bg-gradient-radial {
+    background-image: radial-gradient(circle at center, var(--tw-gradient-stops));
+  }
+
+  .bg-gradient-conic {
+    background-image: conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops));
+  }
+
+  /* Animation utilities */
+  .animate-in {
+    animation: fade-in 0.3s ease-out;
+  }
+
+  .animate-out {
+    animation: fade-out 0.3s ease-out;
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* Hover lift effect */
+  .hover-lift {
+    @apply transition-transform duration-300 hover:-translate-y-1;
+  }
+
+  /* Text glow for dark mode */
+  .text-glow-barq {
+    text-shadow: 0 0 20px rgba(255, 183, 27, 0.5), 0 0 40px rgba(255, 183, 27, 0.3);
+  }
+}
